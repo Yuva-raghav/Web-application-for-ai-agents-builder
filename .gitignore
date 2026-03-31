@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+.env
+*.pyc
+*.pyo
+.DS_Store
+backend/sandbox_files/*
+backend/memory/*
+!backend/memory/.gitkeep
+!backend/sandbox_files/.gitkeep

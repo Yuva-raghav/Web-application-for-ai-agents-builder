@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Builder Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Palette -->
+        <aside class="sidebar glass-panel">
+            <h2>Components</h2>
+            <div class="palette-item" draggable="true" data-type="input">
+                <div class="icon">📥</div> Input Node
+            </div>
+            <div class="palette-item" draggable="true" data-type="agent">
+                <div class="icon">🤖</div> Agent Node
+            </div>
+            <div class="palette-item tool-node" draggable="true" data-type="tool" data-tool="calculator">
+                <div class="icon">🧮</div> Calc Tool
+            </div>
+            <div class="palette-item tool-node" draggable="true" data-type="tool" data-tool="file_reader">
+                <div class="icon">📄</div> File Reader Tool
+            </div>
+            <div class="palette-item tool-node" draggable="true" data-type="tool" data-tool="web_search">
+                <div class="icon">🌐</div> Web Search Tool
+            </div>
+            <div class="palette-item" draggable="true" data-type="output">
+                <div class="icon">📤</div> Output Node
+            </div>
+        </aside>
+
+        <!-- Canvas -->
+        <main class="canvas-container" id="canvas-container">
+            <div id="canvas-inner" style="transform: translate(0px, 0px) scale(1);">
+                <svg id="edges-layer"></svg>
+                <div id="nodes-layer"></div>
+            </div>
+        </main>
+
+        <!-- Control Panel -->
+        <aside class="control-panel glass-panel">
+            <h2>Execution</h2>
+            
+            <div class="form-group">
+                <label for="user-input">User Input</label>
+                <textarea id="user-input" rows="3" placeholder="Enter instructions here..."></textarea>
+            </div>
+
+            <button id="run-btn" class="primary-btn">▶ Run Workflow</button>
+
+            <div class="logs-section">
+                <h3>Trace Logs</h3>
+                <div id="logs-container" class="terminal-logs"></div>
+            </div>
+
+            <div class="output-section">
+                <h3>Final Result</h3>
+                <div id="final-output" class="final-result-box">Ready.</div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Node Configuration Modal -->
+    <div id="config-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <h3 id="modal-title">Configure Agent</h3>
+            <div class="form-group">
+                <label>Node Label</label>
+                <input type="text" id="node-label-input">
+            </div>
+            <div class="form-group">
+                <label>Agent Role Profile</label>
+                <textarea id="node-role-input" rows="3" placeholder="e.g. Planner, Executor, Reviewer"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button id="save-config-btn" class="primary-btn">Save</button>
+                <button id="close-modal-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
